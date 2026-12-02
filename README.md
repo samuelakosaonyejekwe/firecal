@@ -158,7 +158,7 @@ API: `/api/calendar?country=Kenya` or `?bbox=w,s,e,n`, `/api/nowcast`, `/api/gri
 
 ## Data and limits
 
-- NASA FIRMS: MODIS Collection 6.1 (MCD14ML), VIIRS S-NPP 375 m (VNP14IMG), VIIRS S-NPP NRT. Boundaries: Natural Earth. Place names on the map card: GeoNames towns of 1 000+ people (CC BY 4.0).
+- NASA FIRMS: MODIS Collection 6.1 (MCD14ML), VIIRS S-NPP 375 m (VNP14IMG), VIIRS NOAA-20 NRT (live fires and early warning; the S-NPP NRT file has been empty since 2026-11-12). Boundaries: Natural Earth. Place names on the map card: GeoNames towns of 1 000+ people (CC BY 4.0).
 - The yearly archive currently ends 31 Dec 2024 (FIRMS publishes each year's archive later). A year counts once FIRMS has published it for both sensors, and the app shows it once every country has been rebuilt with it (each country's `built.json` records its last archive year), so a partly updated world never shows a year of false zeros. The live panel covers the last 6 complete days; the gap from Jan 2025 to last week is not filled (it could be, with a free FIRMS MAP_KEY and the FIRMS area API, but that is not implemented).
 - Near-real-time detections are provisional. Static-source masking uses each country's archive, so it applies once the country is loaded.
 - Boxes must not cross the 180° meridian. Both editions decide which countries a box touches from the same border file (`app/resources/shapes.geojson`, Natural Earth 1:50m snapped to 0.0001°); `tests/test_geo_parity.py` checks the browser and server agree.

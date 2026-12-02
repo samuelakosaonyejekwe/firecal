@@ -1,6 +1,6 @@
 """NASA FIRMS near-real-time feed: which server has the newest data, and since when.
 
-NASA serves the same 7-day VIIRS S-NPP file from two servers (firms and its mirror firms2). They are
+NASA serves the same 7-day VIIRS NOAA-20 file from two servers (firms and its mirror firms2). They are
 updated independently, and a server sometimes re-stamps an unchanged file with a later time. So the
 data's version is identified by its content (the file size, which changes with every update) and
 dated by the first moment any server published that content:
@@ -28,7 +28,9 @@ import shutil
 import time
 import urllib.request
 
-PATH = "/data/active_fire/suomi-npp-viirs-c2/csv/SUOMI_VIIRS_C2_Global_7d.csv"
+# NOAA-20: the Suomi NPP file (the archive's satellite) has been header-only since 2026-11-12; NOAA-20 carries the
+# same VIIRS instrument and I-band fire product, so its fire cell-days compare with the S-NPP history
+PATH = "/data/active_fire/noaa-20-viirs-c2/csv/J1_VIIRS_C2_Global_7d.csv"
 FEEDS = ("https://firms.modaps.eosdis.nasa.gov" + PATH,   # main server
          "https://firms2.modaps.eosdis.nasa.gov" + PATH)  # mirror (also readable from browsers)
 

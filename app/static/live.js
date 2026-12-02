@@ -14,7 +14,7 @@
 (function (root) {
   "use strict";
   const CELL = 10, MAX_OVERVIEW = 15000;
-  const BASE = "https://firms2.modaps.eosdis.nasa.gov/data/active_fire/suomi-npp-viirs-c2/csv/SUOMI_VIIRS_C2_Global_";
+  const BASE = "https://firms2.modaps.eosdis.nasa.gov/data/active_fire/noaa-20-viirs-c2/csv/J1_VIIRS_C2_Global_"; // same feed as app/feeds.py;
   const FEED = BASE + "7d.csv", FEED24 = BASE + "24h.csv";
   const KEEP = new Set(["n", "h", "nominal", "high"]);
   const key = (yi, xi) => (yi + 1000) * 4000 + (xi + 2000); // one integer per 0.1° cell

@@ -1,7 +1,8 @@
 """Near-real-time hotspots (last 7 days) for the server edition's early-warning panel.
 
-Source: FIRMS global VIIRS S-NPP 375 m NRT feed — the same satellite and sensor as the
-harmonized record's reference, so current activity is directly comparable with history.
+Source: FIRMS global VIIRS NOAA-20 NRT feed (I-band) (app/feeds.py). The harmonized record's reference is VIIRS
+on Suomi NPP, whose NRT file has been header-only since 2026-11-12; NOAA-20 carries the same VIIRS instrument
+and fire product, so current activity in fire cell-days is comparable with history.
 Every CHECK seconds it asks NASA (a few hundred bytes) whether the ~30 MB feed changed, and downloads
 it only when it did (app/feeds.py: either NASA server, compared by content); then it is reduced to 0.1°
 cell-days. If NASA can't be reached, the last good copy keeps being served.
@@ -26,7 +27,7 @@ class NRTFeed:
     def __init__(self, data_dir: pathlib.Path):
         self.dir = data_dir / "nrt"
         self.dir.mkdir(parents=True, exist_ok=True)
-        self.path = self.dir / "viirs_snpp_7d.parquet"
+        self.path = self.dir / "viirs_noaa20_7d.parquet"  # a new name: an old S-NPP copy is never served as NOAA-20
         self._lock = threading.Lock()
         self._df: pd.DataFrame | None = None
         self._loaded_mtime = 0.0
@@ -42,7 +43,7 @@ class NRTFeed:
                          CAST(floor(latitude * {CELL}) AS SMALLINT) AS yi,
                          CAST(floor(longitude * {CELL}) AS SMALLINT) AS xi,
                          CAST(count(*) AS INTEGER) AS n, CAST(sum(frp) AS FLOAT) AS frp
-                  FROM read_csv('{csv.as_posix()}', types = {{'confidence': 'VARCHAR'}})
+                  FROM read_csv('{csv.as_posix()}', types = {{'confidence': 'VARCHAR', 'latitude': 'DOUBLE', 'longitude': 'DOUBLE', 'frp': 'DOUBLE'}})
                   WHERE confidence IN ('nominal', 'high', 'n', 'h')
                   GROUP BY ALL) TO '{tmp.as_posix()}' (FORMAT parquet)""")
         tmp.replace(self.path)
