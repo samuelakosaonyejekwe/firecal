@@ -170,4 +170,8 @@ API: `/api/calendar?country=Kenya` or `?bbox=w,s,e,n`, `/api/nowcast`, `/api/gri
 
 ## License
 
-Apache License 2.0 (see `LICENSE`). NASA FIRMS data, Natural Earth and GeoNames (CC BY 4.0) keep their own terms.
+Copyright 2026 Samuel Akosa Onyejekwe. Licensed under the [Apache License 2.0](LICENSE).
+
+You may use and adapt this project, but you must keep the [NOTICE](NOTICE) file and credit the author: **"Based on FireCal by Samuel Akosa Onyejekwe"**, with a link to this repository.
+
+NASA FIRMS data, Natural Earth and GeoNames (CC BY 4.0) keep their own terms.
