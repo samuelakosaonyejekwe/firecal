@@ -47,7 +47,9 @@ def cells_from_csv(csv: pathlib.Path) -> pd.DataFrame:
     """NASA's CSV -> fire cell-days (detections and FRP per 0.1° cell and day), nominal/high confidence.
     attrs["latest"] is the newest detection in the file ("YYYY-MM-DD HHMM" UTC), so browsers can tell
     whether a NASA file they read is newer than the published copy (app/static/live.js)."""
-    src = f"read_csv('{csv.as_posix()}', types = {{'confidence': 'VARCHAR', 'acq_time': 'VARCHAR', 'acq_date': 'VARCHAR'}})"
+    # numeric columns typed explicitly: a header-only file (a feed with no detections) would otherwise read as all text
+    src = (f"read_csv('{csv.as_posix()}', types = {{'confidence': 'VARCHAR', 'acq_time': 'VARCHAR', 'acq_date': 'VARCHAR', "
+           f"'latitude': 'DOUBLE', 'longitude': 'DOUBLE', 'frp': 'DOUBLE'}})")
     with duckdb.connect() as con:
         g = con.execute(f"""
             SELECT CAST(acq_date AS DATE) AS d, CAST(floor(latitude * {CELL}) AS INTEGER) AS yi,

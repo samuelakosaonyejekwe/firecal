@@ -190,3 +190,14 @@ def test_last_24_hours_joined_to_an_older_copy_equals_the_full_feed(tmp_path):
     countries = read("countries.json")["countries"]
     for cid in wanted:
         assert js["countries"][cid] == countries.get(cid, {"cells": [0] * len(meta["complete_days"])})["cells"], cid
+
+
+def test_header_only_feed_publishes_no_fires(tmp_path):
+    """A feed with no detections (NASA left the Suomi NPP file header-only on 2026-11-12) must give zero cells, not a type error."""
+    csv = tmp_path / "feed.csv"
+    csv.write_text("latitude,longitude,bright_ti4,scan,track,acq_date,acq_time,satellite,confidence,version,bright_ti5,frp,daynight\n")
+    g = live.cells_from_csv(csv)
+    assert len(g) == 0 and g.attrs["latest"] is None
+    out = tmp_path / "site" / "data" / "live"
+    live.publish(g, out, tmp_path / "build", "2026-11-12T15:46:25+00:00", 112)
+    assert json.loads((out / "meta.json").read_text())["latest_detection"] is None
